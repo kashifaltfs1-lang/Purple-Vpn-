@@ -32,7 +32,24 @@ const DEFAULT_SERVERS = [
   { id: "us-sc", country: "United States", countryCode: "us", name: "United States (Santa Clara)", city: "Santa Clara", ping: 110 },
   { id: "us-orem", country: "United States", countryCode: "us", name: "United States (Orem)", city: "Orem", ping: 108 },
   { id: "us-dal", country: "United States", countryCode: "us", name: "United States (Dallas)", city: "Dallas", ping: 105 },
-  { id: "us-ash", country: "United States", countryCode: "us", name: "United States (Ashburn)", city: "Ashburn", ping: 96 }
+  { id: "us-ash", country: "United States", countryCode: "us", name: "United States (Ashburn)", city: "Ashburn", ping: 96 },
+  { id: "ca-locked", country: "Canada", countryCode: "ca", name: "Canada", city: "Free App", ping: 0, locked: true },
+  { id: "nl-locked", country: "Netherlands", countryCode: "nl", name: "Netherlands", city: "Free App", ping: 0, locked: true },
+  { id: "fr-locked", country: "France", countryCode: "fr", name: "France", city: "Free App", ping: 0, locked: true },
+  { id: "sg-locked", country: "Singapore", countryCode: "sg", name: "Singapore", city: "Free App", ping: 0, locked: true },
+  { id: "jp-locked", country: "Japan", countryCode: "jp", name: "Japan", city: "Free App", ping: 0, locked: true },
+  { id: "au-locked", country: "Australia", countryCode: "au", name: "Australia", city: "Free App", ping: 0, locked: true },
+  { id: "in-locked", country: "India", countryCode: "in", name: "India", city: "Free App", ping: 0, locked: true },
+  { id: "br-locked", country: "Brazil", countryCode: "br", name: "Brazil", city: "Free App", ping: 0, locked: true },
+  { id: "ch-locked", country: "Switzerland", countryCode: "ch", name: "Switzerland", city: "Free App", ping: 0, locked: true },
+  { id: "se-locked", country: "Sweden", countryCode: "se", name: "Sweden", city: "Free App", ping: 0, locked: true },
+  { id: "it-locked", country: "Italy", countryCode: "it", name: "Italy", city: "Free App", ping: 0, locked: true },
+  { id: "es-locked", country: "Spain", countryCode: "es", name: "Spain", city: "Free App", ping: 0, locked: true },
+  { id: "kr-locked", country: "South Korea", countryCode: "kr", name: "South Korea", city: "Free App", ping: 0, locked: true },
+  { id: "tr-locked", country: "Turkey", countryCode: "tr", name: "Turkey", city: "Free App", ping: 0, locked: true },
+  { id: "ae-locked", country: "UAE", countryCode: "ae", name: "UAE", city: "Free App", ping: 0, locked: true },
+  { id: "pl-locked", country: "Poland", countryCode: "pl", name: "Poland", city: "Free App", ping: 0, locked: true },
+  { id: "mx-locked", country: "Mexico", countryCode: "mx", name: "Mexico", city: "Free App", ping: 0, locked: true }
 ];
 
 let expandedCountry = "United States";
@@ -273,6 +290,26 @@ function renderCountries(query = "") {
 
     countryList.appendChild(groupLi);
   });
+
+  if (!q) {
+    const moreLi = document.createElement("li");
+    moreLi.className = "country-item locked";
+    moreLi.innerHTML = `
+      <span class="country-item-left">
+        <span class="flag-circle">${getFlagSvg("local")}</span>
+        <span class="country-meta">
+          <span>+ Many More Countries</span>
+          <span class="country-sub">50+ in Windows &amp; Android App</span>
+        </span>
+      </span>
+      <span class="lock-badge">🔒 Free App</span>
+    `;
+    moreLi.addEventListener("click", () => {
+      openAppModal("50+ More Countries", "local");
+      toggleDropdown(false);
+    });
+    countryList.appendChild(moreLi);
+  }
 }
 
 function toggleDropdown(forceOpen) {
