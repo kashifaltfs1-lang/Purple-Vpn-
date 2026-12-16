@@ -37,7 +37,7 @@ const DEFAULT_SERVERS = [
 
 let expandedCountry = "United States";
 
-const DEFAULT_BACKEND_URL = "http://127.0.0.1:4000";
+const DEFAULT_BACKEND_URL = "https://purple-vpn.vercel.app";
 
 let servers = [...DEFAULT_SERVERS];
 let realIp = "Detecting...";
