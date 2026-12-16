@@ -117,7 +117,7 @@ function getAllServers() {
         country: extra.name,
         countryCode: extra.code,
         name: extra.name,
-        city: "App / Pro",
+        city: "Free App",
         ping: 0,
         locked: true
       });
@@ -197,7 +197,7 @@ async function handleRequest(req, res) {
       return sendJson(res, 403, {
         ok: false,
         locked: true,
-        error: "Available in PurpleVPN App / Pro"
+        error: "Available in Free PurpleVPN App"
       });
     }
     return sendJson(res, 200, {
