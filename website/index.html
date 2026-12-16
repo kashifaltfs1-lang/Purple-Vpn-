@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PurpleVPN — 100% Free, Fast &amp; Private VPN</title>
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --white: #ffffff;
+      --text: #1c1e26;
+      --muted: #6b7280;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --border: #e5e7f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; }
+    .brand span strong { color: var(--purple); }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff; display: grid; place-items: center; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+    }
+    .nav-pill {
+      background: #f3e8ff; color: var(--purple-dark);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .hero {
+      text-align: center; padding: 56px 0 42px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--purple); }
+    .hero p {
+      max-width: 600px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff;
+      text-decoration: none; padding: 13px 24px; border-radius: 12px;
+      font-weight: 600; box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+      transition: transform 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--white); color: var(--purple-dark); border: 1px solid #ddd6fe;
+      text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 600;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; margin: 30px 0 50px;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: 0 10px 30px rgba(28, 30, 38, 0.04);
+    }
+    .tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: #dcfce7; color: #166534;
+    }
+    .tag.soon { background: #f3e8ff; color: var(--purple-dark); }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .install-box {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; margin-bottom: 44px;
+    }
+    .install-box h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    .install-box ol { padding-left: 20px; color: #374151; font-size: 0.94rem; }
+    .install-box li { margin-bottom: 6px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 36px;
+      font-size: 0.84rem; color: var(--muted); display: flex;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-box">P</div>
+        <span>Purple<strong>VPN</strong></span>
+      </div>
+      <span class="nav-pill">100% Free • No Ads</span>
+    </header>
+
+    <section class="hero">
+      <h1>Fast, Private &amp; <span>100% Free</span> VPN</h1>
+      <p>
+        Browse safely, unblock websites, and protect your browser from phishing and trackers with one click. Built for Edge, Chrome, Windows, and Android.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="/PurpleVPN-Extension.zip" download>Download Browser Extension (.zip)</a>
+        <a class="btn-secondary" href="#install">How to Install</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="tag">Available Now</span>
+        <h3>Edge &amp; Chrome Extension</h3>
+        <p>Lightweight 15 KB browser extension with 20 countries, threat protection, and custom domain bypass.</p>
+        <a class="btn-secondary" href="/PurpleVPN-Extension.zip" download>Download .zip</a>
+      </div>
+      <div class="card">
+        <span class="tag soon">Coming Soon</span>
+        <h3>Windows Desktop App</h3>
+        <p>Full-system VPN tunnel for Windows PC with 50+ global locations. 100% Free forever.</p>
+      </div>
+      <div class="card">
+        <span class="tag soon">Coming Soon</span>
+        <h3>Android Mobile App</h3>
+        <p>One-tap mobile VPN protection for Android smartphones and tablets with zero ads.</p>
+      </div>
+    </section>
+
+    <section id="install" class="install-box">
+      <h2>How to Install PurpleVPN Extension (30 Seconds)</h2>
+      <ol>
+        <li>Click <strong>Download Browser Extension (.zip)</strong> above and extract the folder.</li>
+        <li>Open <code>edge://extensions</code> (or <code>chrome://extensions</code>) and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong>, select the extracted folder, and pin <strong>PurpleVPN</strong> to your toolbar.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 PurpleVPN. All rights reserved.</div>
+      <div>Privacy Policy: PurpleVPN does not log your browsing history or sell personal data.</div>
+    </footer>
+  </div>
+</body>
+</html>
