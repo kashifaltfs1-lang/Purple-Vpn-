@@ -37,7 +37,7 @@ const DEFAULT_SERVERS = [
 
 let expandedCountry = "United States";
 
-const DEFAULT_BACKEND_URL = "https://purple-vpn.vercel.app";
+const BACKEND_URL = "https://purple-vpn.vercel.app";
 
 let servers = [...DEFAULT_SERVERS];
 let realIp = "Detecting...";
@@ -49,7 +49,6 @@ let phishingBlocked = 0;
 let adsBlocked = 0;
 let timerId = null;
 let bypassDomains = [];
-let backendUrl = DEFAULT_BACKEND_URL;
 
 // DOM
 const menuBtn = document.getElementById("menuBtn");
@@ -77,9 +76,6 @@ const bypassInput = document.getElementById("bypassInput");
 const clearBypassInput = document.getElementById("clearBypassInput");
 const addDomainBtn = document.getElementById("addDomainBtn");
 const bypassListEl = document.getElementById("bypassList");
-const backendUrlInput = document.getElementById("backendUrlInput");
-const saveBackendBtn = document.getElementById("saveBackendBtn");
-const backendStatus = document.getElementById("backendStatus");
 const guideBtn = document.getElementById("guideBtn");
 const appModal = document.getElementById("appModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
@@ -126,7 +122,6 @@ function saveState() {
     phishingBlocked,
     adsBlocked,
     bypassDomains,
-    backendUrl,
     toggles: getToggleState()
   };
 
@@ -153,7 +148,7 @@ function loadState(callback) {
 
 async function fetchServersFromBackend() {
   try {
-    const res = await fetch(`${backendUrl.replace(/\/$/, "")}/api/servers`);
+    const res = await fetch(`${BACKEND_URL}/api/servers`);
     const data = await res.json();
     if (data && data.ok && Array.isArray(data.servers) && data.servers.length > 0) {
       servers = data.servers;
@@ -162,12 +157,9 @@ async function fetchServersFromBackend() {
       selectedFlag.innerHTML = getFlagSvg(selectedCountry.id);
       selectedCountryEl.textContent = selectedCountry.name;
       renderCountries(countrySearch.value);
-      backendStatus.textContent = "Backend connected";
-      backendStatus.style.color = "#16a34a";
     }
   } catch {
-    backendStatus.textContent = "Backend offline (start backend/server.js)";
-    backendStatus.style.color = "#e11d48";
+    // Keep DEFAULT_SERVERS if network is temporarily unavailable
   }
 }
 
@@ -408,7 +400,7 @@ async function connect() {
 
   try {
     const res = await fetch(
-      `${backendUrl.replace(/\/$/, "")}/api/connect?id=${encodeURIComponent(selectedCountry.id)}`
+      `${BACKEND_URL}/api/connect?id=${encodeURIComponent(selectedCountry.id)}`
     );
     const data = await res.json();
     if (!data || !data.ok || !data.server) {
@@ -486,14 +478,6 @@ addDomainBtn.addEventListener("click", () => {
   addDomainBtn.classList.remove("ready");
 });
 
-// Backend URL
-saveBackendBtn.addEventListener("click", () => {
-  backendUrl = backendUrlInput.value.trim() || DEFAULT_BACKEND_URL;
-  backendUrlInput.value = backendUrl;
-  saveState();
-  fetchServersFromBackend();
-});
-
 // Fetch live public IP gracefully
 fetch("https://api.ipify.org?format=json")
   .then(r => r.json())
@@ -511,7 +495,6 @@ fetch("https://api.ipify.org?format=json")
 // Init & Restore State
 loadState(saved => {
   if (saved) {
-    backendUrl = saved.backendUrl || DEFAULT_BACKEND_URL;
     const found = servers.find(c => c.id === saved.selectedCountryId);
     if (found) selectedCountry = found;
     selectedFlag.innerHTML = getFlagSvg(selectedCountry.id);
@@ -543,7 +526,6 @@ loadState(saved => {
     updateUIState("disconnected");
   }
 
-  backendUrlInput.value = backendUrl;
   renderCountries();
   renderBypassList();
   fetchServersFromBackend();
