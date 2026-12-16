@@ -99,15 +99,7 @@ function getAllServers() {
   const presentCodes = new Set(base.map(s => s.countryCode));
   const combined = [...base];
 
-  // Add live fetched free proxies for extra countries
-  for (const free of cachedFreeProxies) {
-    if (!presentCodes.has(free.countryCode)) {
-      presentCodes.add(free.countryCode);
-      combined.push(free);
-    }
-  }
-
-  // Fill remaining up to 20 unique countries as locked (Pro / App teaser)
+  // Fill remaining up to 20 unique countries as Free App locations
   for (const extra of EXTRA_COUNTRIES) {
     if (presentCodes.size >= 20) break;
     if (!presentCodes.has(extra.code)) {
@@ -173,7 +165,6 @@ async function handleRequest(req, res) {
   }
 
   if (url.pathname === "/api/servers") {
-    await refreshFreeProxies();
     const servers = getAllServers().map(({ id, country, countryCode, name, city, ping, locked }) => ({
       id,
       country,
