@@ -149,6 +149,25 @@ async function handleRequest(req, res) {
 
   const url = new URL(req.url, `http://${req.headers.host || "127.0.0.1"}`);
 
+  if (url.pathname === "/" || url.pathname === "/index.html") {
+    const htmlPath = path.join(__dirname, "..", "website", "index.html");
+    if (fs.existsSync(htmlPath)) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return fs.createReadStream(htmlPath).pipe(res);
+    }
+  }
+
+  if (url.pathname === "/PurpleVPN-Extension.zip") {
+    const zipPath = path.join(__dirname, "..", "PurpleVPN-Extension.zip");
+    if (fs.existsSync(zipPath)) {
+      res.writeHead(200, {
+        "Content-Type": "application/zip",
+        "Content-Disposition": "attachment; filename=\"PurpleVPN-Extension.zip\""
+      });
+      return fs.createReadStream(zipPath).pipe(res);
+    }
+  }
+
   if (url.pathname === "/api/health") {
     return sendJson(res, 200, { ok: true, service: "PurpleVPN Backend" });
   }
