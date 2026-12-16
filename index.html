@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PurpleVPN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="extension-frame">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" class="icon-btn" aria-label="Open menu" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <div class="shield-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 11.3 4.6-1.6 8-6.2 8-11.3V5.5L12 2z"></path>
+            </svg>
+            <span>P</span>
+          </div>
+          <span class="brand-name">Purple<strong>VPN</strong></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="planBadgeBtn" class="pill-badge" title="Free Tier">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+            <path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"></path>
+          </svg>
+          <span>Free Plan</span>
+        </button>
+        <button id="guideBtn" class="icon-btn" aria-label="Free Server Guide" title="No-Card Free Setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Country Selector Dropdown -->
+    <div class="country-picker-wrap">
+      <button id="countryTrigger" class="country-trigger" aria-expanded="false">
+        <span class="flag-circle" id="selectedFlag">🇨🇦</span>
+        <span class="country-label" id="selectedCountry">Canada</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div id="countryDropdown" class="country-dropdown hidden">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="countrySearch" placeholder="Search" autocomplete="off" />
+        </div>
+        <ul id="countryList" class="country-list"></ul>
+      </div>
+    </div>
+
+    <!-- Main Shield Connect Area -->
+    <main class="center-stage">
+      <div class="shield-btn-wrap" id="shieldWrap">
+        <div class="shield-halo outer"></div>
+        <div class="shield-halo inner"></div>
+        <button id="connectBtn" class="connect-circle" aria-label="Connect VPN">
+          <!-- Play icon (disconnected) -->
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8,5 19,12 8,19"></polygon>
+          </svg>
+          <!-- Stop/Power icon (connected) -->
+          <svg id="stopIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+          </svg>
+        </button>
+      </div>
+
+      <div id="timerText" class="timer-text">00 : 00 : 00</div>
+
+      <div class="status-row">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusLabel" class="status-label">Not connected</span>
+      </div>
+
+      <div class="ip-row">
+        <span class="ip-flag" id="ipFlag">🇵🇰</span>
+        <span id="ipText" class="ip-text">154.57.198.249</span>
+      </div>
+
+      <!-- Blocked Threats Card -->
+      <section class="threats-card">
+        <h2>Blocked threats</h2>
+        <div class="threats-grid">
+          <div class="threat-stat">
+            <strong id="phishingCount">0</strong>
+            <span>Phishing</span>
+          </div>
+          <div class="threat-stat">
+            <strong id="adsCount">0</strong>
+            <span>Ads</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bottom-bar">
+      <span>PurpleVPN is also available on</span>
+      <div class="platform-icons" aria-hidden="true">
+        <!-- Windows -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+        <!-- Android -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1V9zm1-1a4 4 0 0 1 8 0H8z"/></svg>
+        <!-- Apple -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.2z"/></svg>
+      </div>
+    </footer>
+
+    <!-- Drawer Backdrop -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- Free App Download Modal -->
+    <div id="appModal" class="app-modal hidden" role="dialog" aria-modal="true">
+      <div class="app-modal-card">
+        <button id="closeModalBtn" class="modal-close" aria-label="Close">✕</button>
+        <div class="modal-flag" id="modalFlag"></div>
+        <h3 id="modalTitle">Canada — 100% Free</h3>
+        <p class="modal-desc">
+          Yeh country hamari <strong>Free Windows &amp; Android App</strong> mein bilkul free available hai (50+ countries, zero cost).
+        </p>
+        <div class="modal-actions">
+          <a id="downloadWinBtn" class="btn-modal-primary" href="#" target="_blank" rel="noopener">
+            Download for Windows (Free)
+          </a>
+          <a id="downloadAndBtn" class="btn-modal-secondary" href="#" target="_blank" rel="noopener">
+            Download for Android (Free)
+          </a>
+        </div>
+        <div id="modalNote" class="modal-note"></div>
+      </div>
+    </div>
+
+    <!-- Left Slide-Out Settings Drawer -->
+    <aside id="settingsDrawer" class="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="brand">
+          <div class="shield-logo small">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 11.3 4.6-1.6 8-6.2 8-11.3V5.5L12 2z"></path>
+            </svg>
+            <span>P</span>
+          </div>
+          <span class="brand-name">Purple<strong>VPN</strong></span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <h3 class="drawer-title">Advanced VPN Protection Settings</h3>
+
+        <div class="toggle-row">
+          <span>VPN Anti-Phishing</span>
+          <label class="switch">
+            <input type="checkbox" id="antiPhishing" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>VPN Anti-Malware</span>
+          <label class="switch">
+            <input type="checkbox" id="antiMalware" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>VPN Anti-Malicious Ads</span>
+          <label class="switch">
+            <input type="checkbox" id="antiAds" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>VPN WebRTC Protection</span>
+          <label class="switch">
+            <input type="checkbox" id="webrtcProtect" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <hr class="divider" />
+
+        <h3 class="drawer-title">VPN Bypass</h3>
+        <div class="bypass-input-wrap">
+          <input type="text" id="bypassInput" placeholder="https://example.com" />
+          <button id="clearBypassInput" class="clear-btn" title="Clear">✕</button>
+        </div>
+        <button id="addDomainBtn" class="btn-add-domain">Add domain</button>
+        <ul id="bypassList" class="bypass-list"></ul>
+
+        <hr class="divider" />
+
+        <h3 class="drawer-title">Backend API Server</h3>
+        <p class="hint-text">Users ke liye servers backend API se aate hain. Live deploy ke baad yahan apna backend URL daalein.</p>
+        <input type="text" id="backendUrlInput" class="endpoint-input" placeholder="http://127.0.0.1:4000" />
+        <button id="saveBackendBtn" class="btn-save-endpoint">Save Backend URL</button>
+        <div id="backendStatus" class="endpoint-status"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
