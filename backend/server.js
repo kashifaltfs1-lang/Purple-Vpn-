@@ -137,7 +137,7 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
@@ -197,9 +197,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   return sendJson(res, 404, { ok: false, error: "Not found" });
-});
+}
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`PurpleVPN Backend API running at http://127.0.0.1:${PORT}`);
-  refreshFreeProxies();
-});
+module.exports = handleRequest;
+
+if (require.main === module) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log(`PurpleVPN Backend API running at http://127.0.0.1:${PORT}`);
+    refreshFreeProxies();
+  });
+}
