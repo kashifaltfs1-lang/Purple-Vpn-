@@ -102,7 +102,7 @@ const downloadWinBtn = document.getElementById("downloadWinBtn");
 const downloadAndBtn = document.getElementById("downloadAndBtn");
 const modalNote = document.getElementById("modalNote");
 
-const WINDOWS_DOWNLOAD_URL = ""; // Paste your Windows .exe link here once built
+const WINDOWS_DOWNLOAD_URL = "https://purple-vpn.vercel.app/PurpleVPN-Windows.zip";
 const ANDROID_DOWNLOAD_URL = ""; // Paste your Android .apk link here once built
 
 const toggleIds = ["antiPhishing", "antiMalware", "antiAds", "webrtcProtect"];

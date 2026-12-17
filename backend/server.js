@@ -160,6 +160,17 @@ async function handleRequest(req, res) {
     }
   }
 
+  if (url.pathname === "/PurpleVPN-Windows.zip") {
+    const winZipPath = path.join(__dirname, "..", "PurpleVPN-Windows.zip");
+    if (fs.existsSync(winZipPath)) {
+      res.writeHead(200, {
+        "Content-Type": "application/zip",
+        "Content-Disposition": "attachment; filename=\"PurpleVPN-Windows.zip\""
+      });
+      return fs.createReadStream(winZipPath).pipe(res);
+    }
+  }
+
   if (url.pathname === "/api/health") {
     return sendJson(res, 200, { ok: true, service: "PurpleVPN Backend" });
   }
