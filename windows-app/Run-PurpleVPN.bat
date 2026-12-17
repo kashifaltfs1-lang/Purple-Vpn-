@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python purplevpn_desktop.py
-pause
+start "" pythonw purplevpn_desktop.py
+exit

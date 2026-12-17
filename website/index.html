@@ -26,7 +26,7 @@
       flex-direction: column;
       min-height: 100vh;
     }
-    .container { max-width: 1240px; width: 92%; margin: 0 auto; }
+    .container { max-width: 1680px; width: 96%; margin: 0 auto; }
     main { flex: 1; }
 
     /* Sticky Glass Navbar */
@@ -267,7 +267,32 @@
       flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: #94a3b8;
     }
 
+    /* WhatsApp Links & Buttons */
+    .wa-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #4ade80 !important; text-decoration: none; font-weight: 700;
+      margin-right: 10px;
+    }
+    .wa-link:hover { color: #86efac !important; }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #16a34a; color: #fff !important; border: none;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.86rem;
+      font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+    }
+    .wa-btn:hover { background: #15803d; }
+    .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+    .compare-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    .compare-table th { color: var(--muted); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; }
     @media (max-width: 960px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
       .hero, .cards-grid, .four-grid, .stats-grid, .footer-grid { grid-template-columns: 1fr; }
       .hero { text-align: center; }
       .hero p { margin: 0 auto 22px; }
@@ -447,12 +472,27 @@
 
     <!-- FEATURES VIEW -->
     <section id="view-features" class="view">
-      <div class="sub-hero"><div class="container"><h2>PurpleVPN Features</h2><p>Fast, clean, and 100% free privacy tools by Adverty x.</p></div></div>
-      <div class="container" style="padding-bottom:40px;">
-        <div class="cards-grid">
+      <div class="sub-hero"><div class="container"><h2>PurpleVPN Features</h2><p>Fast, clean, and 100% free privacy tools built by Adverty x.</p></div></div>
+      <div class="container" style="padding-bottom:50px;">
+        <div class="cards-grid" style="margin-bottom:28px;">
           <div class="card"><h3>🛡 Anti-Phishing &amp; Ad Block</h3><p>Blocks malicious links, trackers, and intrusive ads automatically while you browse.</p></div>
-          <div class="card"><h3>⚡ One-Click Server Switch</h3><p>Switch between UK, Germany, US cities, and global locations in a single click.</p></div>
-          <div class="card"><h3>🔀 Custom VPN Bypass</h3><p>Exclude trusted websites from the VPN tunnel while protecting everything else.</p></div>
+          <div class="card"><h3>⚡ One-Click Server Switch</h3><p>Switch between UK, Germany, 8 US cities, and 40+ Windows locations in a single click.</p></div>
+          <div class="card"><h3>🔀 Custom VPN Bypass</h3><p>Exclude trusted local or banking websites from the VPN tunnel while protecting everything else.</p></div>
+          <div class="card"><h3>🔒 WebRTC Leak Shield</h3><p>Prevents your real IP address from leaking through browser WebRTC requests.</p></div>
+          <div class="card"><h3>🌐 Global Server Network</h3><p>High-speed proxies for your browser plus VPN Gate integration on Windows Desktop.</p></div>
+          <div class="card"><h3>💸 100% Free Forever</h3><p>No trials, no credit cards, no data caps, and zero forced subscriptions.</p></div>
+        </div>
+        <div class="card">
+          <h3>PurpleVPN vs Paid VPNs</h3>
+          <table class="compare-table">
+            <thead><tr><th>Feature</th><th>PurpleVPN</th><th>Paid VPNs</th></tr></thead>
+            <tbody>
+              <tr><td>Price</td><td><strong style="color:var(--green);">100% Free</strong></td><td>\$8 – \$13 / month</td></tr>
+              <tr><td>Credit Card Required</td><td><strong style="color:var(--green);">No</strong></td><td>Yes</td></tr>
+              <tr><td>Ads &amp; Popups</td><td><strong style="color:var(--green);">Zero Ads</strong></td><td>Often upsells</td></tr>
+              <tr><td>Anti-Phishing &amp; Bypass</td><td><strong style="color:var(--green);">Included Free</strong></td><td>Paid tiers</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -513,11 +553,35 @@
 
     <!-- ABOUT VIEW -->
     <section id="view-about" class="view">
-      <div class="sub-hero"><div class="container"><h2>About PurpleVPN &amp; Adverty x</h2><p>Simple, transparent, and built for everyday privacy.</p></div></div>
-      <div class="container" style="padding-bottom:40px;">
-        <div class="card">
-          <p>PurpleVPN was developed by <strong>Adverty x</strong> with one goal: give everyone fast, clean, and 100% free privacy tools without intrusive ads or paywalls.</p>
-          <p><strong>Contact / WhatsApp:</strong> <a href="tel:03275991628" style="color:var(--purple);font-weight:700;">03275991628</a> • <a href="tel:03034581115" style="color:var(--purple);font-weight:700;">03034581115</a></p>
+      <div class="sub-hero"><div class="container"><h2>About PurpleVPN &amp; Adverty x</h2><p>Simple, transparent, and built for everyday online privacy.</p></div></div>
+      <div class="container" style="padding-bottom:50px;">
+        <div class="two-col">
+          <div class="card">
+            <h3>Our Mission</h3>
+            <p>PurpleVPN was created by <strong>Adverty x</strong> with one clear mission: give everyone fast, clean, and 100% free privacy tools without intrusive ads, credit cards, or paywalls.</p>
+            <p>Whether you use our lightweight Edge/Chrome extension or our Windows Desktop app, your traffic stays protected with one click and zero browsing logs.</p>
+            <div class="hero-trust" style="margin-top:8px;">
+              <span>✓ Zero Logs</span>
+              <span>✓ Zero Ads</span>
+              <span>✓ 100% Free</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Direct Support &amp; WhatsApp</h3>
+            <p>Need help installing PurpleVPN or want to report a server? Message our team directly on WhatsApp:</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+              <a class="wa-btn" href="https://wa.me/923275991628" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                WhatsApp: 03275991628
+              </a>
+              <a class="wa-btn" href="https://wa.me/923034581115" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                WhatsApp: 03034581115
+              </a>
+            </div>
+            <button id="randomWaBtn" class="card-btn purple">⚡ Quick Connect Random Support</button>
+          </div>
         </div>
       </div>
     </section>
@@ -549,8 +613,18 @@
         </div>
         <div>
           <h4>Contact &amp; Support</h4>
-          <p>Developer: <strong style="color:#fff;">Adverty x</strong></p>
-          <p>Phone / WhatsApp:<br /><a href="tel:03275991628">03275991628</a> • <a href="tel:03034581115">03034581115</a></p>
+          <p style="margin-bottom:8px;">Developer: <strong style="color:#fff;">Adverty x</strong></p>
+          <p style="margin-bottom:10px;">
+            <a class="wa-link" href="https://wa.me/923275991628" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+              03275991628
+            </a>
+            <a class="wa-link" href="https://wa.me/923034581115" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+              03034581115
+            </a>
+          </p>
+          <button id="footerRandomWaBtn" class="wa-btn" style="padding:7px 14px;font-size:0.78rem;">💬 Chat on WhatsApp</button>
         </div>
       </div>
       <div class="footer-bottom">
@@ -652,6 +726,17 @@
     document.querySelectorAll(".faq-btn").forEach(btn => {
       btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
     });
+
+    // Random WhatsApp Support Connect
+    const WA_NUMBERS = ["923275991628", "923034581115"];
+    function openRandomWhatsApp() {
+      const picked = WA_NUMBERS[Math.floor(Math.random() * WA_NUMBERS.length)];
+      window.open(`https://wa.me/${picked}?text=Hi%20Adverty%20x%2C%20I%20need%20help%20with%20PurpleVPN`, "_blank", "noopener");
+    }
+    const rWa = document.getElementById("randomWaBtn");
+    const fWa = document.getElementById("footerRandomWaBtn");
+    if (rWa) rWa.addEventListener("click", openRandomWhatsApp);
+    if (fWa) fWa.addEventListener("click", openRandomWhatsApp);
 
     let serversLoaded = false;
     async function loadLiveServers() {
